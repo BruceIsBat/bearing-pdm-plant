@@ -1,0 +1,31 @@
+downtime_mult,policy,planned_swaps,emergency_failures,total_cost_assumed,cost_per_1k_cycles,wasted_life_pct
+0.5,RTF (Run-to-Failure),0,4,37000.0,3184.99,0.0
+0.5,"Fixed PM (every 1,000 cyc)",3,1,16000.0,4018.08,65.7
+0.5,"Fixed PM (every 1,500 cyc)",3,1,16000.0,2918.64,52.8
+0.5,"Fixed PM (every 2,000 cyc)",3,1,16000.0,2291.61,39.9
+0.5,"Fixed PM (every 2,500 cyc)",1,3,30000.0,3849.11,32.9
+0.5,"Fixed PM (every 3,000 cyc)",1,3,30000.0,3617.07,28.6
+0.5,PdM (pred_rule_only),3,1,16000.0,1501.08,8.2
+0.5,PdM (pred_lgbm_rel4),3,1,16000.0,1610.47,14.5
+0.5,PdM (pred_lgbm_roll30),3,1,16000.0,1582.28,13.0
+0.5,PdM (pred_lstm_seq30),4,0,9000.0,855.19,9.4
+1.0,RTF (Run-to-Failure),0,4,56200.0,4837.74,0.0
+1.0,"Fixed PM (every 1,000 cyc)",3,1,24400.0,6127.57,65.7
+1.0,"Fixed PM (every 1,500 cyc)",3,1,24400.0,4450.93,52.8
+1.0,"Fixed PM (every 2,000 cyc)",3,1,24400.0,3494.7,39.9
+1.0,"Fixed PM (every 2,500 cyc)",1,3,45600.0,5850.65,32.9
+1.0,"Fixed PM (every 3,000 cyc)",1,3,45600.0,5497.95,28.6
+1.0,PdM (pred_rule_only),3,1,24400.0,2289.15,8.2
+1.0,PdM (pred_lgbm_rel4),3,1,24400.0,2455.96,14.5
+1.0,PdM (pred_lgbm_roll30),3,1,24400.0,2412.97,13.0
+1.0,PdM (pred_lstm_seq30),4,0,13800.0,1311.29,9.4
+2.0,RTF (Run-to-Failure),0,4,94600.0,8143.24,0.0
+2.0,"Fixed PM (every 1,000 cyc)",3,1,41200.0,10346.56,65.7
+2.0,"Fixed PM (every 1,500 cyc)",3,1,41200.0,7515.51,52.8
+2.0,"Fixed PM (every 2,000 cyc)",3,1,41200.0,5900.89,39.9
+2.0,"Fixed PM (every 2,500 cyc)",1,3,76800.0,9853.73,32.9
+2.0,"Fixed PM (every 3,000 cyc)",1,3,76800.0,9259.71,28.6
+2.0,PdM (pred_rule_only),3,1,41200.0,3865.28,8.2
+2.0,PdM (pred_lgbm_rel4),3,1,41200.0,4146.96,14.5
+2.0,PdM (pred_lgbm_roll30),3,1,41200.0,4074.37,13.0
+2.0,PdM (pred_lstm_seq30),4,0,23400.0,2223.49,9.4

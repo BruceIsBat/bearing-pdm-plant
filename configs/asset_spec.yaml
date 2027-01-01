@@ -1,0 +1,101 @@
+# Plant-Standard Bearing PdM Configuration (SIMULATION ONLY)
+# Standards mapped conceptually (not a certified compliance claim):
+#   - ISO 13374 (DA/DM/SD/HA/PA/AG processing blocks)
+#   - ISO 17359:2018 (baseline, alarms, diagnosis/prognosis, review loop)
+#   - ISO 20816-3:2026 (broadband vibration context; bearing faults need kurtosis/crest/FFT)
+#   - ISO 13381-1:2025 (RUL endpoint, operating assumptions, uncertainty range)
+#   - ISO 14224:2016 (confirmed 2022) (asset tags and structured failure codes)
+
+plant:
+  site_name: "SIM-PLANT-01"
+  line_name: "IMS-TEST-RIG-LINE"
+  safety_boundary_note: "Advisory PdM only. Never route hardware protection/trip relays through ML pipelines."
+
+equipment:
+  bearing_model: "Rexnord ZA-2115"
+  spare_part_number: "ZA-2115-BRG"
+  nominal_rpm: 2000
+  nominal_radial_load_lbs: 6000
+  sampling_rate_hz: 20000
+  snapshot_duration_sec: 1.024
+  nominal_snapshot_interval_min: 10.0
+
+# Asset register (ISO 14224-style tags).
+# known_failure_mode is stored for post-hoc evaluation/CMMS review ONLY, never fed into models.
+assets:
+  Test1_B3:
+    asset_id: "RIG-01"
+    bearing_id: "RIG-01-BRG-3"
+    test_set: "Test_1"
+    sensor_channel: "Ch5 (X-axis)"
+    known_failure_mode: "Inner race defect"
+  Test1_B4:
+    asset_id: "RIG-01"
+    bearing_id: "RIG-01-BRG-4"
+    test_set: "Test_1"
+    sensor_channel: "Ch7 (X-axis)"
+    known_failure_mode: "Roller element defect (ended when rig stopped on B3)"
+  Test2_B1:
+    asset_id: "RIG-02"
+    bearing_id: "RIG-02-BRG-1"
+    test_set: "Test_2"
+    sensor_channel: "Ch1"
+    known_failure_mode: "Outer race defect"
+  Test3_B3:
+    asset_id: "RIG-03"
+    bearing_id: "RIG-03-BRG-3"
+    test_set: "Test_3"
+    sensor_channel: "Ch3"
+    known_failure_mode: "Outer race defect"
+
+pipeline:
+  shutdown_rms_threshold: 0.01
+  sensor_clip_peak_threshold: 4.90
+  base_win: 50
+  seq_len: 30
+  start_idx: 50
+  rul_cap: 0.30
+  artifacts_dir: "artifacts"
+  db_path: "data/cmms_work_orders.db"
+  reports_dir: "reports"
+
+state_detection:
+  # Require N consecutive breaches to escalate (prevents single random bumps waking up crews)
+  hysteresis_escalate_n: 3
+  hysteresis_clear_m: 5
+  # Model RUL thresholds on capped [0.00, 0.30] scale
+  alert_rul_threshold: 0.22
+  alarm_rul_threshold: 0.12
+  # Secondary condition-monitoring rules on commissioning-relative indicators
+  alert_rms_rel: 1.35
+  alarm_rms_rel: 1.80
+  alert_kurtosis_rel: 1.75
+  # Drift check: flag commissioning shift if sustained early median deviates widely
+  drift_rms_low_ratio: 0.65
+  drift_rms_high_ratio: 1.35
+  drift_min_healthy_cycles: 30
+
+prognostics:
+  endpoint_definition: "Functional failure / end-of-run active vibration state"
+  operating_assumptions: "Constant 2,000 RPM, constant 6,000 lbs radial load"
+  # Fallback symmetric half-widths if oof_predictions.parquet is unavailable (from 3-fold CV RMSE)
+  default_uncertainty_half_width:
+    pred_lstm_seq30: 0.0626
+    pred_lgbm_roll30: 0.0686
+    pred_lgbm_rel4: 0.0697
+
+# ASSUMED ILLUSTRATIVE COSTS FOR SIMULATION ONLY (NOT REAL PLANT QUOTES)
+cost_simulation:
+  is_illustrative_assumption: true
+  currency: "USD"
+  bearing_spare_cost: 450.0
+  planned_labor_cost: 600.0
+  planned_downtime_hours: 2.0
+  downtime_cost_per_hour: 1200.0
+  emergency_labor_multiplier: 2.5
+  emergency_downtime_hours: 8.0
+  collateral_damage_cost: 2500.0
+  # Minimum cycles before failure needed to mobilize crew and pull spare (~6 operating hrs @ 10 min)
+  required_lead_time_cycles: 36
+  pm_intervals_cycles: [1000, 1500, 2000, 2500, 3000]
+  downtime_multipliers_sensitivity: [0.5, 1.0, 2.0]

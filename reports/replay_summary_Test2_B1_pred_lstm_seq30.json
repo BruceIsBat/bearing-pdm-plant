@@ -1,0 +1,46 @@
+{
+  "run_id": "Test2_B1",
+  "model_key": "pred_lstm_seq30",
+  "snapshots_streamed": 983,
+  "snapshots_gated_out": 1,
+  "snapshots_scored": 932,
+  "sensor_clipped_snapshots": 2,
+  "drift_warning_triggered": false,
+  "median_latency_ms": 2.3567,
+  "p95_latency_ms": 3.8894,
+  "work_orders_opened": [
+    {
+      "wo_id": 1,
+      "state": "ALERT",
+      "cycle_idx": 693,
+      "timestamp": "2004-02-17 06:02:39",
+      "lead_time_cycles": 288,
+      "lead_time_op_hours": 48.0,
+      "fault_code": "BRG-WRN-MOD",
+      "rul_range": [
+        0.1701,
+        0.3
+      ],
+      "triggers": [
+        "RMS_REL>=1.35 (1.38x)"
+      ]
+    },
+    {
+      "wo_id": 2,
+      "state": "ALARM",
+      "cycle_idx": 704,
+      "timestamp": "2004-02-17 07:52:39",
+      "lead_time_cycles": 277,
+      "lead_time_op_hours": 46.17,
+      "fault_code": "BRG-WRN-SEV",
+      "rul_range": [
+        0.1039,
+        0.2677
+      ],
+      "triggers": [
+        "RUL<=0.22 (pred=0.186)",
+        "RMS_REL>=1.80 (2.22x)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env
+
+# Runtime CMMS SQLite database
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite*
+
+# Frozen binary/parquet artifacts (attach bearing_pdm_artifacts.zip to GitHub Releases)
+artifacts/*
+!artifacts/.gitkeep
+*:Zone.Identifier
+*:Zone.Identifier

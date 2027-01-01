@@ -1,0 +1,17 @@
+model,run_id,total_cycles,first_alert_cycle,alert_lead_cycles,alert_lead_op_hrs,first_alarm_cycle,alarm_lead_cycles,alarm_lead_op_hrs,healthy_half_false_alarms,sufficient_lead_for_planned_swap
+pred_rule_only,Test1_B3,2156,1829,326,54.33,2121,34,5.67,0,False
+pred_rule_only,Test1_B4,2156,405,1750,291.67,1627,528,88.0,0,True
+pred_rule_only,Test2_B1,982,693,288,48.0,704,277,46.17,0,True
+pred_rule_only,Test3_B3,6323,6161,161,26.83,6172,150,25.0,0,True
+pred_lgbm_rel4,Test1_B3,2156,1821,334,55.67,2121,34,5.67,0,False
+pred_lgbm_rel4,Test1_B4,2156,52,2103,350.5,903,1252,208.67,2,True
+pred_lgbm_rel4,Test2_B1,982,693,288,48.0,704,277,46.17,0,True
+pred_lgbm_rel4,Test3_B3,6323,6161,161,26.83,6172,150,25.0,0,True
+pred_lgbm_roll30,Test1_B3,2156,919,1236,206.0,2121,34,5.67,0,False
+pred_lgbm_roll30,Test1_B4,2156,73,2082,347.0,1080,1075,179.17,0,True
+pred_lgbm_roll30,Test2_B1,982,693,288,48.0,704,277,46.17,0,True
+pred_lgbm_roll30,Test3_B3,6323,6161,161,26.83,6172,150,25.0,0,True
+pred_lstm_seq30,Test1_B3,2156,1822,333,55.5,2021,134,22.33,0,True
+pred_lstm_seq30,Test1_B4,2156,405,1750,291.67,1627,528,88.0,0,True
+pred_lstm_seq30,Test2_B1,982,693,288,48.0,704,277,46.17,0,True
+pred_lstm_seq30,Test3_B3,6323,6161,161,26.83,6172,150,25.0,0,True

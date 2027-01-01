@@ -1,0 +1,4 @@
+model,mean_fold_rmse,mean_late30_rmse,mean_fold_mae,mean_spearman_r,mean_late_err_pct
+pred_lgbm_rel4,0.0697,0.1048,0.0399,0.4994,21.5
+pred_lgbm_roll30,0.0686,0.1088,0.0389,0.4825,21.4
+pred_lstm_seq30,0.0626,0.0972,0.0413,0.6497,45.8
